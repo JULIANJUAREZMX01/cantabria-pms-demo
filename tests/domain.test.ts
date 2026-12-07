@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addDays, coversNight, nightsBetween, overlaps, todayIn } from '@/lib/dates.ts';
 import { applyEvent } from '@/domain/reducer.ts';
+import { parseSnapshot } from '@/domain/legacy.ts';
 import { makeEvent, toLegacyPayload, isLegacySupported, HotelEventSchema, type HotelEvent } from '@/domain/events.ts';
 import {
   arrivalsOn, availableRooms, cleaningQueue, conflicts, departuresOn, occupancy,
@@ -110,5 +111,24 @@ describe('eventos y contrato legacy', () => {
   });
   it('el esquema rechaza basura', () => {
     expect(HotelEventSchema.safeParse({ kind: 'stay.checkOut' }).success).toBe(false);
+  });
+});
+
+describe('vocabulario del admin en la capa legacy', () => {
+  const payload = {
+    synced_at: '2026-12-07T15:00:00.000Z',
+    stays: [{
+      id: 'test-cerrada', guest_name: 'Huésped Prueba', property_name: HOTEL.propertyName,
+      room: '105', check_in: '2026-10-24', check_out: '2026-10-26',
+      rate: 600, extras_total: 0, payment_status: 'Pagado', status: 'Cerrada', notes: '',
+    }],
+    rooms: [], extras: [], serviceRequests: [], properties: [], reviews: [],
+  };
+
+  it('"Cerrada" y "Pagado" se leen como finalizada y pagada, sin avisos', () => {
+    const { snapshot, issues } = parseSnapshot(payload);
+    expect(snapshot.stays[0]?.status).toBe('finalizada');
+    expect(snapshot.stays[0]?.payment).toBe('pagada');
+    expect(issues.filter((i) => i.code === 'unknown-enum')).toHaveLength(0);
   });
 });

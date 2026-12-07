@@ -114,15 +114,15 @@ Cada turno semanal DEBE actualizar este archivo (agregar fila al registro y move
 ## Próximos turnos
 | Fecha | Foco previsto |
 |---|---|
-| Lun 2 nov 2026 | Derivar propuesta formal desde cocobongo-proposal; revisar candidatos Astro y repos con metadatos incompletos (ver ROADMAP) |
-| Lun 2 nov 2026 | Revisar y aprobar ADR 007-012; rotar token y PIN; deploy de prueba en Netlify; decidir repo privado |
-| Lun 2 nov 2026 | Derivar propuesta formal de la cadena desde cocobongo-proposal |
-| Lun 9 nov 2026 | Ampliar intents del concierge (LLM routing opcional) + métricas de uso del concierge |
-| Lun 16 nov 2026 | Evaluación técnica del puente WhatsApp de KynicOS para el funnel automático (fase 2 de ADR-004) |
+| Lun 14 dic 2026 | Propuesta (requiere aprobación): extender `cantabriaWrite` para que el check-out libere la habitación a `sucia`; y decidir si el snapshot público deja de llevar nombres de huésped (ADR-009) |
+| Lun 21 dic 2026 | Automatizar el publish: el sello `synced_at` lleva 35 días parado porque nada lo regenera; evaluar workflow semanal que llame a `cantabriaPublish` |
+| Lun 28 dic 2026 | Revisar los 13 PRs Sentinel de `Wasm-Kalpixk_IA_DevOps` (20 a 42 días sin revisar) y las alertas de Dependabot del PMS |
+| Lun 4 ene 2027 | Arranque de año: verificar el cambio de tarifa $300 → $650 en `src/domain/pricing.ts` con datos reales |
 
 ## Registro de trabajo
 | Fecha | Trabajo realizado | Evidencia |
 |---|---|---|
+| 7 dic 2026 | Turno semanal: landing 200 · `/admin.html` 301 → `/admin.html/` → `/equipo/` 200 (alias ADR-015 vigente) · `data.js` y 5 CSVs 200 pero **`synced_at` en 2026-11-02**, 35 días sin regenerar: el publish no está corriendo. DATOS: 4 estancias vencidas sin cierre (Israel 213, Enrique Sefarad 101, Huésped Demo 5, reserva web CB-WZD4K); contenido de las 6 entidades idéntico al snapshot del 2 nov, sin teléfonos expuestos. **Bug encontrado y corregido:** el admin escribe `Cerrada`/`Pagado` y la capa legacy no los reconocía, así que estancias cerradas contaban como reservadas y pagos como pendientes (ADR-016). 43/43 pruebas. | ADR-016 · este commit |
 | 26 oct 2026 | Turno semanal: landing 200; `/admin.html` 404 y `/equipo/` 200. `data.js`/CSV responden, pero `synced_at` marca 25 oct 11:23Z (aprox. 22 h anterior al chequeo). Añadido alias reversible `/admin.html` → `/equipo/` (ADR-015). Entidades revisadas: sin checkout vencido antes de hoy; detectadas diferencias huésped/habitación y solicitudes demo que requieren revisión humana. Continuado triage de repos por metadatos, sin importar código. | ADR-015 · ROADMAP · commit de este turno |
 | 23-24 oct 2026 | PMS v6: landing huésped (5 idiomas) + admin con modo Dueño (PIN protegido); funnel v6.1: ticket CB-XXXXX + WhatsApp jefe + paquete copiable; workflows v1.2; ADRs 001-005; ROADMAP repos; este calendario | Commits del repo · docs/adr/ |
 | 24 oct 2026 | Análisis v2 de repos: KynicOS (puente WhatsApp + personas), cocobongo-proposal (plantilla de propuesta), python-orchestrator-node (patrón auditoría), nanobot-cloud (runbook) | docs/adr/ROADMAP-repositorios-reutilizables.md |
@@ -133,3 +133,5 @@ Cada turno semanal DEBE actualizar este archivo (agregar fila al registro y move
 - Reactivar Render (billing) si se quiere revivir nanobot-cloud / KynicOS desplegado — no bloquea la Fase Beta.
 - Rotar los PIN y el token de escritura: los valores anteriores quedaron en el historial público de git (ver ADR-009).
 - Decidir dominio propio para separar huésped/admin (recomendación ADR-001).
+- **Nuevo (7 dic):** reactivar el publish de datos. El snapshot público lleva 35 días congelado y el turno no puede refrescarlo desde aquí.
+- **Nuevo (7 dic):** cuatro estancias siguen abiertas con fecha de salida pasada; requieren check-out real de recepción, no un cambio automático.

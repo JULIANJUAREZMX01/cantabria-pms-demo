@@ -49,3 +49,29 @@ Revisión de metadatos de GitHub para los repositorios previamente clasificados 
 | `AMERICANGLOBALGORUP`, `APP`, `GREEN16` | Metadatos incompletos (sin lenguaje o descripción suficiente) | Requieren lectura del código para clasificarlos. |
 
 No se clonaron ni se importó código en este turno. Se prioriza después la derivación de la propuesta formal desde `cocobongo-proposal`, como ya estaba previsto.
+
+
+## Continuación del análisis · 2026-12-07 (cierre de la línea "por clasificar")
+
+Los tres repositorios que quedaban sin clasificar se revisaron por metadatos reales de la API de GitHub. Ninguno necesita clonación: no tienen código que leer.
+
+| Repo | Señal verificada (7 dic 2026) | Decisión |
+|---|---|---|
+| `AMERICANGLOBALGORUP` | 0 KB, sin lenguaje, sin descripción, último push 2024-07-26 | Vacío. Descartar; no aporta. |
+| `APP` | 2 KB, sin lenguaje, sin descripción, último push 2024-02-19 | Escombro de pruebas. Descartar. |
+| `GREEN16` | 0 KB, sin lenguaje, descripción "2.0", último push 2024-02-18 | Vacío. Descartar. |
+
+Con esto la lista "por clasificar" queda cerrada: 21 repos revisados, 0 pendientes de metadatos.
+
+**Estado actualizado de los candidatos ya clasificados**, con la fecha real de su último push, porque el ROADMAP v2 se escribió en octubre y algunos siguen vivos:
+
+| Repo | Último push | Nota para el PMS |
+|---|---|---|
+| `MueveCancun` | 2026-12-07 | Activo. Sigue siendo la referencia Astro/PWA si el PMS migra a dominio propio. |
+| `sanaciones-cuanticas` | 2026-11-03 | Activo. Patrón de landing estática con marca fuerte, mismo stack que el PMS. |
+| `KYNYKOS_AI_Agent` | 2026-11-11 | Activo. Ahí vive la deuda de seguridad del PR #68 (inyección en `git_operation`). |
+| `KynicOS` | 2026-11-07 | Activo. El puente WhatsApp de la Fase 2 de ADR-004 sigue siendo la pieza clave. |
+| `Wasm-Kalpixk_IA_DevOps` | 2026-11-18 | Activo, con 13 PRs Sentinel sin revisar de 20 a 42 días. |
+| `cocobongo-proposal` | 2026-04-14 | Dormido. La propuesta formal sigue sin derivarse. |
+
+**Conclusión del turno:** no se importó código y no se propone ninguna integración nueva. La deuda real del PMS no está en reutilizar repos, está en tres cosas propias: el publish congelado desde el 2 de noviembre, el check-out que no libera habitación, y la decisión pendiente sobre PII en el snapshot público (ADR-009).
