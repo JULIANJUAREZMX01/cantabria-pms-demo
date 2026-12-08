@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-01T04:22:00.772Z",
-  "date": "2026-11-30",
+  "generatedAt": "2026-12-08T03:18:01.903Z",
+  "date": "2026-12-07",
   "property": "Hotel Cantabria Tulancingo",
   "counts": {
     "error": 1,
-    "warn": 13,
+    "warn": 11,
     "info": 1
   },
   "checksRun": 11,
@@ -38,18 +38,6 @@
       "severity": "warn",
       "message": "La base dice \"Cda. de Echavarri 214, Centro 1er Cuadro\" y el cartel dice \"Zaragoza Ote. No. 104, Col. Centro, C.P. 43600\".",
       "fix": "Confirmar la dirección correcta y unificar base, landing y ficha de Google Maps."
-    },
-    {
-      "check": "data/enums",
-      "severity": "warn",
-      "message": "Estado de estancia desconocido \"Cerrada\"; se trata como reservada",
-      "fix": "Corregir el valor en la base."
-    },
-    {
-      "check": "data/enums",
-      "severity": "warn",
-      "message": "Estado de pago desconocido \"Pagado\"; se trata como pendiente",
-      "fix": "Corregir el valor en la base."
     },
     {
       "check": "data/placeholder-room",
@@ -96,7 +84,7 @@
     {
       "check": "data/enums",
       "severity": "info",
-      "message": "4 registro(s) usan valores heredados (p. ej. checked_in, paid). Se normalizan al leer.",
+      "message": "6 registro(s) usan valores heredados (p. ej. checked_in, paid). Se normalizan al leer.",
       "fix": "Unificar los valores en el backend para quitar la traducción."
     }
   ]
