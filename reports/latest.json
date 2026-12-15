@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T03:18:01.903Z",
-  "date": "2026-12-07",
+  "generatedAt": "2026-12-15T11:06:11.275Z",
+  "date": "2026-12-15",
   "property": "Hotel Cantabria Tulancingo",
   "counts": {
     "error": 1,
@@ -12,7 +12,7 @@
     {
       "check": "privacy/pii-in-public-data",
       "severity": "error",
-      "message": "data.js es público y contiene 14 nombre(s) de huésped, 0 teléfono(s) y 29 registro(s) con correo de servicio.",
+      "message": "data.js es público y contiene 14 nombre(s) de huésped, 0 teléfono(s) y 30 registro(s) con correo de servicio.",
       "fix": "Dejar de publicar PII en el sitio estático: lectura autenticada para el equipo y solo disponibilidad agregada en público (ADR-009)."
     },
     {
